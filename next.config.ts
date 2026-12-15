@@ -1,7 +1,8 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
-  /* config options here */
-};
+  // Suppress hydration warnings from inline styles
+  reactStrictMode: true,
+}
 
-export default nextConfig;
+export default nextConfig
