@@ -24,31 +24,31 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
 // Mock users database
 const MOCK_USERS: Record<string, { password: string; user: User }> = {
-  'admin@clinic.ru': {
+  'admin': {
     password: 'demo',
     user: {
       id: 'admin-1',
-      email: 'admin@clinic.ru',
+      email: 'admin',
       name: 'Администратор Клиники',
       role: 'admin',
       clinic: 'Клиника Смайл',
     },
   },
-  'doctor@clinic.ru': {
+  'doctor': {
     password: 'demo',
     user: {
       id: 'doctor-1',
-      email: 'doctor@clinic.ru',
+      email: 'doctor',
       name: 'Климова Елена',
       role: 'doctor',
       clinic: 'Клиника Смайл',
     },
   },
-  'director@clinic.ru': {
+  'director': {
     password: 'demo',
     user: {
       id: 'director-1',
-      email: 'director@clinic.ru',
+      email: 'director',
       name: 'Директор',
       role: 'director',
       clinic: 'Клиника Смайл',
@@ -80,7 +80,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const mockUser = MOCK_USERS[email]
     if (!mockUser || mockUser.password !== password) {
-      throw new Error('Неверный email или пароль')
+      throw new Error('Неверный логин или пароль')
     }
 
     // Validate role matches

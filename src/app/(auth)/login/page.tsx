@@ -5,9 +5,9 @@ import { useAuth } from '@/lib/auth-context'
 import type { UserRole } from '@/lib/auth-context'
 
 const DEMO_ACCOUNTS = [
-  { email:'admin@clinic.ru',    password:'demo', role:'admin' as UserRole,    label:'Администратор', icon:'⚙', desc:'Управление клиникой', accent:'#7c3aed', bg:'rgba(221,214,254,0.5)' },
-  { email:'doctor@clinic.ru',   password:'demo', role:'doctor' as UserRole,   label:'Врач',           icon:'🦷', desc:'Кабинет врача',        accent:'#0891b2', bg:'rgba(186,230,253,0.5)' },
-  { email:'director@clinic.ru', password:'demo', role:'director' as UserRole, label:'Директор',       icon:'📊', desc:'Аналитика и KPI',     accent:'#059669', bg:'rgba(187,247,208,0.5)' },
+  { email:'admin',    password:'demo', role:'admin' as UserRole,    label:'Администратор', icon:'⚙', desc:'Управление клиникой', accent:'#7c3aed', bg:'rgba(221,214,254,0.5)' },
+  { email:'doctor',   password:'demo', role:'doctor' as UserRole,   label:'Врач',           icon:'🦷', desc:'Кабинет врача',        accent:'#0891b2', bg:'rgba(186,230,253,0.5)' },
+  { email:'director', password:'demo', role:'director' as UserRole, label:'Директор',       icon:'📊', desc:'Аналитика и KPI',     accent:'#059669', bg:'rgba(187,247,208,0.5)' },
 ]
 
 // Animated gradient blob component
@@ -194,7 +194,7 @@ export default function LoginPage() {
 
             <div className="tabs">
               <button className={`tab ${activeTab==='demo'?'active':'inactive'}`} onClick={()=>setActiveTab('demo')}>Быстрый вход</button>
-              <button className={`tab ${activeTab==='manual'?'active':'inactive'}`} onClick={()=>setActiveTab('manual')}>По email</button>
+              <button className={`tab ${activeTab==='manual'?'active':'inactive'}`} onClick={()=>setActiveTab('manual')}>По логину</button>
             </div>
 
             {error && <div className="err">{error}</div>}
@@ -242,8 +242,8 @@ export default function LoginPage() {
             {activeTab === 'manual' && (
               <form onSubmit={handleLogin} style={{ display:'flex', flexDirection:'column', gap:18 }}>
                 <div>
-                  <label className="label">Email</label>
-                  <input className="input-field" type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="admin@clinic.ru" disabled={isLoading} />
+                  <label className="label">Логин</label>
+                  <input className="input-field" type="text" value={email} onChange={e=>setEmail(e.target.value)} placeholder="admin" disabled={isLoading} />
                 </div>
                 <div>
                   <label className="label">Пароль</label>
